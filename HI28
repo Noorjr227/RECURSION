@@ -1,0 +1,90 @@
+#include <iostream>
+using namespace std;
+
+int arraySum(int arr[], int size)
+{
+    if (size == 0)
+        return 0;
+
+    return arr[size - 1] + arraySum(arr, size - 1);
+}
+
+int searchNumber(int arr[], int size, int key)
+{
+    for (int i = 0; i < size; i++)
+    {
+        if (arr[i] == key)
+            return i;
+    }
+
+    return -1;
+}
+
+int findMaximum(int arr[], int size)
+{
+    int maximum = arr[0];
+
+    for (int i = 1; i < size; i++)
+    {
+        if (arr[i] > maximum)
+            maximum = arr[i];
+    }
+
+    return maximum;
+}
+
+int main()
+{
+    int arr[5] = {10, 30, 20, 50, 40};
+
+    int choice;
+
+    do
+    {
+        cout << "\n1. Display Sum";
+        cout << "\n2. Search Number";
+        cout << "\n3. Find Maximum";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                cout << "Sum = " << arraySum(arr, 5);
+                break;
+
+            case 2:
+            {
+                int key;
+
+                cout << "Enter number: ";
+                cin >> key;
+
+                int result = searchNumber(arr, 5, key);
+
+                if (result != -1)
+                    cout << "Found at position " << result + 1;
+                else
+                    cout << "Not found";
+
+                break;
+            }
+
+            case 3:
+                cout << "Maximum = " << findMaximum(arr, 5);
+                break;
+
+            case 4:
+                cout << "Exiting...";
+                break;
+
+            default:
+                cout << "Invalid choice";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
