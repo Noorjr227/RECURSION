@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int searchCount(int arr[], int size, int key)
+{
+    int count = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (arr[i] == key)
+            count++;
+    }
+
+    return count;
+}
+
+int main()
+{
+    int arr[6] = {5, 8, 5, 9, 5, 2};
+
+    int key;
+
+    cout << "Enter number: ";
+    cin >> key;
+
+    int result = searchCount(arr, 6, key);
+
+    cout << "Found " << result << " times.";
+
+    return 0;
+}
