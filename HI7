@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int numbers[5] = {12, 45, 23, 67, 34};
+
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4 - i; j++)
+        {
+            if (numbers[j] < numbers[j + 1])
+            {
+                int temp = numbers[j];
+
+                numbers[j] = numbers[j + 1];
+
+                numbers[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << numbers[i] << " ";
+    }
+
+    return 0;
+}
