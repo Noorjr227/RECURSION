@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int arr[8] = {12, 7, 9, 20, 15, 8, 11, 6};
+
+    cout << "Even numbers: ";
+
+    for (int i = 0; i < 8; i++)
+    {
+        if (arr[i] % 2 == 0)
+            cout << arr[i] << " ";
+    }
+
+    cout << "\nOdd numbers: ";
+
+    for (int i = 0; i < 8; i++)
+    {
+        if (arr[i] % 2 != 0)
+            cout << arr[i] << " ";
+    }
+
+    return 0;
+}
