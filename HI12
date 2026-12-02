@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int marks[6] = {75, 90, 45, 88, 60, 95};
+
+    for (int i = 0; i < 5; i++)
+    {
+        for (int j = 0; j < 5 - i; j++)
+        {
+            if (marks[j] > marks[j + 1])
+            {
+                int temp = marks[j];
+                marks[j] = marks[j + 1];
+                marks[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Lowest marks: " << marks[0] << endl;
+    cout << "Highest marks: " << marks[5] << endl;
+
+    cout << "Sorted marks: ";
+
+    for (int i = 0; i < 6; i++)
+        cout << marks[i] << " ";
+
+    return 0;
+}
