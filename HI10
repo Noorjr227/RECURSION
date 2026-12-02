@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+int productDigits(int n)
+{
+    if (n == 0)
+        return 1;
+
+    return (n % 10) * productDigits(n / 10);
+}
+
+int main()
+{
+    int n;
+
+    cout << "Enter number: ";
+    cin >> n;
+
+    cout << "Product = " << productDigits(n);
+
+    return 0;
+}
