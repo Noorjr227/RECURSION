@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+
+float calculateAverage(int marks[], int size)
+{
+    int sum = 0;
+
+    for (int i = 0; i < size; i++)
+        sum += marks[i];
+
+    return (float)sum / size;
+}
+
+char calculateGrade(float average)
+{
+    if (average >= 80)
+        return 'A';
+    else if (average >= 70)
+        return 'B';
+    else if (average >= 60)
+        return 'C';
+    else
+        return 'F';
+}
+
+int main()
+{
+    int marks[5];
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << "Enter marks: ";
+        cin >> marks[i];
+    }
+
+    float average = calculateAverage(marks, 5);
+
+    cout << "Average = " << average << endl;
+
+    cout << "Grade = " << calculateGrade(average);
+
+    return 0;
+}
