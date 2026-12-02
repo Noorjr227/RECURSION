@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+void display(int arr[], int size)
+{
+    for (int i = 0; i < size; i++)
+        cout << arr[i] << " ";
+
+    cout << endl;
+}
+
+int searchStudent(int arr[], int size, int key)
+{
+    for (int i = 0; i < size; i++)
+    {
+        if (arr[i] == key)
+            return i;
+    }
+
+    return -1;
+}
+
+void sortStudents(int arr[], int size)
+{
+    for (int i = 0; i < size - 1; i++)
+    {
+        for (int j = 0; j < size - i - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int rollNumbers[5] = {105, 102, 108, 101, 104};
+
+    int key;
+
+    cout << "Student roll numbers: ";
+    display(rollNumbers, 5);
+
+    cout << "Enter roll number to search: ";
+    cin >> key;
+
+    int result = searchStudent(rollNumbers, 5, key);
+
+    if (result != -1)
+        cout << "Student found at index " << result << endl;
+    else
+        cout << "Student not found" << endl;
+
+    sortStudents(rollNumbers, 5);
+
+    cout << "Sorted roll numbers: ";
+    display(rollNumbers, 5);
+
+    return 0;
+}
